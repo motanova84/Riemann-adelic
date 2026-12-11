@@ -1,0 +1,46 @@
+{
+  "J_calibrated": 2.3039784890910707e-81,
+  "absorption": [
+    {
+      "absorption": 0.13256587916292376,
+      "below_reference": true,
+      "d": 0.2,
+      "residual": 0.06743412083707626
+    },
+    {
+      "absorption": 0.6995036201371247,
+      "below_reference": true,
+      "d": 1,
+      "residual": 0.30049637986287525
+    },
+    {
+      "absorption": 2.5020854717065477,
+      "below_reference": true,
+      "d": 3.5,
+      "residual": 0.9979145282934523
+    },
+    {
+      "absorption": 8.579999999941109,
+      "below_reference": false,
+      "d": 12,
+      "residual": 3.4200000000588915
+    },
+    {
+      "absorption": 35.75,
+      "below_reference": false,
+      "d": 50,
+      "residual": 14.25
+    }
+  ],
+  "absorption_exact_cases": 5151,
+  "external_J": null,
+  "external_frequency": null,
+  "external_provenance": "not verified",
+  "frequency_reconstructed": 141.7001,
+  "prime_bilateral": 5.617643909742159,
+  "prime_cutoff": 400,
+  "prime_double_unilateral": 5.617643909742159,
+  "reference_Hz": 141.7001,
+  "sha256_payload": "9b02127abccc91713477763bfff3afc0e409c6a481975dcbcf5cdbe9d1409d1a",
+  "transport_cases": 1681
+}

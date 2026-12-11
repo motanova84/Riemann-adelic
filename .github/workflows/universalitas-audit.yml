@@ -1,0 +1,29 @@
+name: Universalitas isolated audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [universalitas-v0.5]
+    paths: ['Universalitas/**', '.github/workflows/universalitas-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Universalitas/v0.5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: Universalitas/v0.5
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+      - run: lake exe cache get
+      - run: |
+          lake env lean -o PositiveRestitution.olean PositiveRestitution.lean
+          LEAN_PATH=".:$(lake env printenv LEAN_PATH)" lake env lean Audit.lean
+          lake env lean ../v0.6/ConditionalClosure.lean
+      - run: python3 verify.py
